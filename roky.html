@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video & Lokasi</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:500px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.video-wrapper{
+    position:relative;
+    width:100%;
+    border-radius:10px;
+    overflow:hidden;
+    background:#000;
+    margin-bottom:15px;
+    cursor:pointer;
+
+.video-wrapper .play-button{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    width:70px;
+    height:70px;
+    background:rgba(0,0,0,0.6);
+    border-radius:50%;
+    color:#fff;
+    font-size:28px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    pointer-events:none;
+}
+
+.video-wrapper iframe{
+    width:100%;
+    height:280px;
+    border:0;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    background:#007bff;
+    color:white;
+}
+
+#hasil{
+    margin-top:15px;
+    word-wrap:break-word;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Klik gambar dan dapat 50 gb</h2>
+
+    <div class="video-wrapper" id="videoWrapper" onclick="shareLocationToWhatsApp()">
+        <img src="https://img.youtube.com/vi/Hpyx2pf5a3k/maxresdefault.jpg" alt="Thumbnail video YouTube">
+        <div class="play-button">▶</div>
+    </div>
+
+    <button onclick="ambilLokasi()">
+        hadiah paket internet gratis
+    </button>
+
+    <div id="hasil"></div>
+
+</div>
+
+<script>
+function ambilLokasi() {
+
+    const hasil = document.getElementById("hasil");
+
+    if (!navigator.geolocation) {
+        hasil.innerHTML = "Browser tidak mendukung lokasi.";
+        return;
+    }
+
+    hasil.innerHTML = "Mengambil lokasi akurat...";
+
+    navigator.geolocation.getCurrentPosition(
+        function(posisi){
+
+            let lat = posisi.coords.latitude;
+            let lon = posisi.coords.longitude;
+            let maps =
+            "https://maps.google.com/?q=" + lat + "," + lon;
+
+            hasil.innerHTML = `
+                <b>Latitude:</b> ${lat}<br>
+                <b>Longitude:</b> ${lon}<br><br>
+                <a href="${maps}" target="_blank">
+                Buka di Google Maps
+                </a>
+            `;
+        },
+
+        function(){
+            hasil.innerHTML =
+            "Izin lokasi ditolak atau lokasi tidak tersedia.";
+            document.getElementById("waShareBtn").style.display = "none";
+        },
+        {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 0
+        }
+    );
+}
+
+function shareLocationToWhatsApp() {
+    const hasil = document.getElementById("hasil");
+    hasil.innerHTML = "Mengambil lokasi akurat...";
+
+    if (!navigator.geolocation) {
+        hasil.innerHTML = "Browser tidak mendukung lokasi.";
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+        function(posisi){
+            let lat = posisi.coords.latitude;
+            let lon = posisi.coords.longitude;
+            const message = `Lokasiku: https://maps.google.com/?q=${lat},${lon}`;
+            const url = "https://wa.me/?text=" + encodeURIComponent(message);
+            window.open(url, "_blank");
+            hasil.innerHTML = `
+                <b>Latitude:</b> ${lat}<br>
+                <b>Longitude:</b> ${lon}<br><br>
+                <a href="https://maps.google.com/?q=${lat},${lon}" target="_blank">
+                Buka di Google Maps
+                </a>
+            `;
+        },
+        function(){
+            hasil.innerHTML = "Izin lokasi ditolak atau lokasi tidak tersedia.";
+        },
+        {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 0
+        }
+    );
+}
+</script>
+
+</body>
+</html>
